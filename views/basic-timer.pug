@@ -1,0 +1,23 @@
+extends layout
+
+block content
+    .main.container
+        .row.col-md-6.col-md-offset-3
+            div(class='timer')
+                div(class='timeValues') 
+                    span(class='minutes') 00 
+                    span : 
+                    span(class='seconds') 00
+                div(class='timerControls')
+                    button#startButton Start 
+                    button#resumeButton Resume 
+                    button#pauseButton Pause 
+                    button#resetButton Reset 
+            div(class='volumeControls')
+                button#volUpButton Vol + 
+                button#volDownButton Vol -
+                button#chimesMuteButton Mute Chimes 
+                button#chimesUnmuteButton Unmute Chimes 
+                button#tickingMuteButton Mute Ticking 
+                button#tickingUnmuteButton Unmute Ticking 
+            script(scr='./timer.js')
