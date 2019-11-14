@@ -35,8 +35,14 @@
             const gong3 = new Howl({src: ['./sounds/gong3.mp3'], volume: 0.5});
             const ticking = new Howl({src: ['./sounds/ticking.mp3'], volume: 0.5, loop: true});
 
-            //Set timer flag and hide inactive buttons
+            //Set timer, state, and mute flags and hide inactive buttons
             let timing = false;
+            let chimesMute = false;
+            let tickingMute = false;
+            let stopState = true;
+            let focusState = false;
+            let pauseState = false;
+            let breakState = false;
             $('#resumeButton').hide();
             $('#chimesUnmuteButton').hide();
             $('#tickingUnmuteButton').hide();
@@ -74,6 +80,7 @@
             //Reset button
             $('#resetButton').click(function () {
                 timer.reset({countdown: true, startValues: {minutes: 24, seconds: 59}});
+                ticking.stop();
                 gong1.play();
                 ticking.play();
                 timing = true;
@@ -120,10 +127,14 @@
                 if (vol > 1) {
                     vol = 1;
                 }
-                gong1.volume(vol);
-                gong2.volume(vol);
-                gong3.volume(vol);
-                ticking.volume(vol);
+                if (chimesMute == false) {
+                    gong1.volume(vol);
+                    gong2.volume(vol);
+                    gong3.volume(vol);
+                }
+                if (tickingMute == false) {
+                    ticking.volume(vol);
+                }
             });
 
             //Volume down
@@ -133,10 +144,14 @@
                 if (vol < 0) {
                     vol = 0;
                 }
-                gong1.volume(vol);
-                gong2.volume(vol);
-                gong3.volume(vol);
-                ticking.volume(vol);
+                if (chimesMute == false) {
+                    gong1.volume(vol);
+                    gong2.volume(vol);
+                    gong3.volume(vol);
+                }
+                if (tickingMute == false) {
+                    ticking.volume(vol);
+                }
             });
 
             //Mute chimes
@@ -145,6 +160,7 @@
                 gong1.volume(vol);
                 gong2.volume(vol);
                 gong3.volume(vol);
+                chimesMute = true;
                 $('#chimesMuteButton').hide();
                 $('#chimesUnmuteButton').show();
             });
@@ -155,6 +171,7 @@
                 gong1.volume(vol);
                 gong2.volume(vol);
                 gong3.volume(vol);
+                chimesMute = false;
                 $('#chimesMuteButton').show();
                 $('#chimesUnmuteButton').hide();
             });
@@ -163,6 +180,7 @@
             $('#tickingMuteButton').click(function() {
                 let vol = 0;
                 ticking.volume(vol);
+                tickingMute = true;
                 $('#tickingMuteButton').hide();
                 $('#tickingUnmuteButton').show();
             });
@@ -171,6 +189,7 @@
             $('#tickingUnmuteButton').click(function() {
                 let vol = 0.5;
                 ticking.volume(vol);
+                tickingMute = false;
                 $('#tickingMuteButton').show();
                 $('#tickingUnmuteButton').hide();
             });

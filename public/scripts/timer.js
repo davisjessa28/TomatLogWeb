@@ -1,0 +1,338 @@
+//Initialize timers
+let timer = new easytimer.Timer();
+let shortBreak = new easytimer.Timer();
+let longBreak = new easytimer.Timer();
+
+//Initialize audio
+const gong1 = new Howl({src: ['./sounds/gong1.mp3'], volume: 0.5});
+const gong2 = new Howl({src: ['./sounds/gong2.mp3'], volume: 0.5});
+const gong3 = new Howl({src: ['./sounds/gong3.mp3'], volume: 0.5});
+const ticking = new Howl({src: ['./sounds/ticking.mp3'], volume: 0.5, loop: true});
+
+//Set variables
+let timerState = 'stop';
+let chimesMute = false;
+let tickingMute = false;
+let pomodoros = 0;
+let volume = 0;
+const mute = 0;
+
+//Set timer state and hide inactive mute buttons
+stopState();
+$('#chimesUnmuteButton').hide();
+$('#tickingUnmuteButton').hide();
+
+//Sets pomodoro counter
+function setPomodoros() {
+    $('.pomodoros').html(pomodoros);
+}
+
+
+//
+//Timer states
+//
+//Sets view and timer for break
+function breakState() {
+    $(document.body).css('background-color', '#ffd633');
+    $('.stopLogo').hide();
+    $('.focusLogo').hide();
+    $('.breakLogo').show();
+    $('#startButton').show();
+    $('#resumeButton').hide();
+    gong2.play();
+    ticking.stop();
+    timerState = 'break';
+
+    //Set appropriate break timer
+    if (pomodoros < 4) {
+        shortBreak.start({countdown: true, startValues: {minutes: 4, seconds: 59}});
+    }
+    else {
+        activeTimer = longBreak;
+        longBreak.start({countdown: true, startValues: {minutes: 29, seconds: 59}});
+    }
+}
+
+//Sets focus view and timer
+function focusState() {
+    $(document.body).css('background-color', '#77b300');
+    $('.stopLogo').hide();
+    $('.focusLogo').show();
+    $('.breakLogo').hide();
+    $('#startButton').hide();
+    $('#resumeButton').show();
+    timer.start({countdown: true, startValues: {minutes: 24, seconds: 59}});
+    gong1.play();
+    ticking.play();
+    timerState = 'focus';
+
+    //Reset pomodoro set after 4th break
+    if (pomodoros == 4) {
+        pomodoros = 0;
+    }
+}
+
+//Sets view and timer for pause
+function pauseState() {
+    $(document.body).css('background-color', '#ffd633');
+    $('.stopLogo').hide();
+    $('.focusLogo').hide();
+    $('.breakLogo').show();
+    timer.pause();
+    gong3.play();
+    ticking.stop();
+    timerState = 'pause';
+}
+
+//Sets view and timer for reset
+function resetState() {
+    $(document.body).css('background-color', '#77b300');
+    $('.stopLogo').hide();
+    $('.focusLogo').show();
+    $('.breakLogo').hide();
+    $('#startButton').hide();
+    $('#resumeButton').show();
+    timer.reset({countdown: true, startValues: {minutes: 24, seconds: 59}});
+    gong1.play();
+    ticking.stop();
+    ticking.play();
+    timerState = 'focus';
+}
+
+//Sets stop view and timer
+function stopState() {
+    $(document.body).css('background-color', 'cc2900');
+    $('.stopLogo').show();
+    $('.focusLogo').hide();
+    $('.breakLogo').hide();
+    $('#startButton').show();
+    $('#resumeButton').hide();
+    timerState = 'stop';
+}
+
+
+//
+//Timer controls
+//
+//Start button
+$('#startButton').click(function () {
+    if (timerState == 'stop') {
+        focusState();
+    }
+});
+
+//Resume button
+$('#resumeButton').click(function () {
+    if (timerState == 'pause') {
+        focusState();
+    }
+});
+
+//Pause button
+$('#pauseButton').click(function () {
+    if (timerState == 'focus') {
+        pauseState();
+    }
+});
+
+//Reset button
+$('#resetButton').click(function () {
+    if (timerState == 'focus' || timerState == 'pause') {
+        resetState();
+    }
+});
+
+//Reset Pomodoro counter button
+$('#clearPomodorosButton').click(function() {
+    pomodoros = 0;
+    setPomodoros();
+});
+
+
+//
+//Timer functions
+//
+//Update timer
+function updateTimer() {
+    if (timer.getTimeValues().minutes < 10) {
+        //Pad with leading 0 if less than 10
+        $('.timeValues .minutes').html('0' + timer.getTimeValues().minutes + ' ');
+    } else {
+        $('.timeValues .minutes').html(timer.getTimeValues().minutes + ' ');
+    }
+    if (timer.getTimeValues().seconds < 10) {
+        //Pad with leading 0 if less than 10
+        $('.timeValues .seconds').html('0' + timer.getTimeValues().seconds + ' ');
+    } else {
+        $('.timeValues .seconds').html(timer.getTimeValues().seconds + ' ');
+    }
+}
+
+//Start timer
+timer.addEventListener('started', function (err) {
+    updateTimer();
+});
+
+//Reset timer
+timer.addEventListener('reset', function (err) {
+    updateTimer();
+});
+
+//Manages timer sequence
+timer.addEventListener('secondsUpdated', function (err) {
+    updateTimer();
+    if ((timer.getTimeValues().minutes == 0) && (timer.getTimeValues().seconds == 0)) {
+        //Increment pomodoro set counter and trigger break
+        if (timerState == 'focus') {
+            pomodoros++;
+            setPomodoros();
+            breakState();
+        }
+    }
+});
+
+//Update shortBreak
+function updateShortBreak() {
+    if (shortBreak.getTimeValues().minutes < 10) {
+        //Pad with leading 0 if less than 10
+        $('.timeValues .minutes').html('0' + shortBreak.getTimeValues().minutes + ' ');
+    } else {
+        $('.timeValues .minutes').html(shortBreak.getTimeValues().minutes + ' ');
+    }
+    if (shortBreak.getTimeValues().seconds < 10) {
+        //Pad with leading 0 if less than 10
+        $('.timeValues .seconds').html('0' + shortBreak.getTimeValues().seconds + ' ');
+    } else {
+        $('.timeValues .seconds').html(shortBreak.getTimeValues().seconds + ' ');
+    }
+}
+
+//Start shortBreak
+shortBreak.addEventListener('started', function (err) {
+    updateShortBreak();
+});
+
+//Reset shortBreak
+shortBreak.addEventListener('reset', function (err) {
+    updateShortBreak();
+});
+
+//Manages shortBreak sequence
+shortBreak.addEventListener('secondsUpdated', function (err) {
+    updateShortBreak();
+    if ((shortBreak.getTimeValues().minutes == 0) && (shortBreak.getTimeValues().seconds == 0)) {
+        //Reset to stop state when break is finished
+        if (timerState == 'break') {
+            stopState();
+        }
+    }
+});
+
+//Update longBreak
+function updateLongBreak() {
+    if (longBreak.getTimeValues().minutes < 10) {
+        //Pad with leading 0 if less than 10
+        $('.timeValues .minutes').html('0' + longBreak.getTimeValues().minutes + ' ');
+    } else {
+        $('.timeValues .minutes').html(longBreak.getTimeValues().minutes + ' ');
+    }
+    if (longBreak.getTimeValues().seconds < 10) {
+        //Pad with leading 0 if less than 10
+        $('.timeValues .seconds').html('0' + longBreak.getTimeValues().seconds + ' ');
+    } else {
+        $('.timeValues .seconds').html(longBreak.getTimeValues().seconds + ' ');
+    }
+}
+
+//Start longBreak
+longBreak.addEventListener('started', function (err) {
+    updateLongBreak();
+});
+
+//Reset longBreak
+longBreak.addEventListener('reset', function (err) {
+    updateLongBreak();
+});
+
+//Manages longBreak sequence
+longBreak.addEventListener('secondsUpdated', function (err) {
+    updateLongBreak();
+    if ((longBreak.getTimeValues().minutes == 0) && (longBreak.getTimeValues().seconds == 0)) {
+        //Reset to stop state when break is finished
+        if (timerState == 'break') {
+            stopState();
+        }
+    }
+});
+
+
+//
+//Audio controls
+//
+//Volume up
+$('#volUpButton').click(function() {
+    volume += 0.1;
+    if (volume > 1) {
+        volume = 1;
+    }
+    if (!chimesMute) {
+        gong1.volume(volume);
+        gong2.volume(volume);
+        gong3.volume(volume);
+    }
+    if (!tickingMute) {
+        ticking.volume(volume);
+    }
+});
+
+//Volume down
+$('#volDownButton').click(function() {
+    volume -= 0.1;
+    if (volume < 0) {
+        volume = 0;
+    }
+    if (!chimesMute) {
+        gong1.volume(volume);
+        gong2.volume(volume);
+        gong3.volume(volume);
+    }
+    if (!tickingMute) {
+        ticking.volume(volume);
+    }
+});
+
+//Mute chimes
+$('#chimesMuteButton').click(function() {
+    gong1.volume(mute);
+    gong2.volume(mute);
+    gong3.volume(mute);
+    chimesMute = true;
+    $('#chimesMuteButton').hide();
+    $('#chimesUnmuteButton').show();
+});
+
+//Unmute chimes
+$('#chimesUnmuteButton').click(function() {
+    gong1.volume(volume);
+    gong2.volume(volume);
+    gong3.volume(volume);
+    chimesMute = false;
+    $('#chimesMuteButton').show();
+    $('#chimesUnmuteButton').hide();
+});
+
+//Mute ticking
+$('#tickingMuteButton').click(function() {
+    ticking.volume(mute);
+    tickingMute = true;
+    $('#tickingMuteButton').hide();
+    $('#tickingUnmuteButton').show();
+});
+
+//Unmute ticking
+$('#tickingUnmuteButton').click(function() {
+    ticking.volume(volume);
+    tickingMute = false;
+    $('#tickingMuteButton').show();
+    $('#tickingUnmuteButton').hide();
+});

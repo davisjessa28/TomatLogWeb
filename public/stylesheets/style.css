@@ -12,8 +12,7 @@ font: Berlin Sans FB
 
 
 body {
-	background: #cc2900 url('../images/TomatLog_Stop_White.jpg') no-repeat;
-	background-size: cover;
+	background-color: #cc2900;
 }
 .plainLink {
 	color: #77b300;
@@ -22,17 +21,19 @@ body {
 a {
 	outline: 0;
 }
-
 a:hover, a:active, a:focus {
-	color: #5b8704;
+	color: #ffffff99;
 	text-decoration: none;
+	outline: 0;
 }
-
-
-/* Component Styles */
+hr {
+	background-color: white;
+	border-color: white;
+	color: white;
+}
 .navbar {
 	padding: 1rem 0;
-	background: rgba(0,0,0, .25);
+	background: #5b8704;
 }
 .lead {
 	margin-bottom: 2.5rem;
@@ -42,10 +43,11 @@ a:hover, a:active, a:focus {
 	min-height: calc(100vh - 34px);
 }
 .foot {
+	background-color: #cc2900;
+	color: #ffffff99;
 	font-size: 1rem;
-	font-weigh: bold;
+	font-weight: bold;
 	padding: .5rem 0;
-	color: rgba(255,255,255, .6);
 }
 
 
@@ -69,12 +71,12 @@ a:hover, a:active, a:focus {
 	margin: 3px 0 0 4px;
 }
 .brand {
-	color: white;
+	color: #ffffff99;
 	font-size: 1.5rem;
 	font-weight: bold;
 }
 .brand:hover {
-	color: #5b8704;
+	color: white;
 }
 
 
@@ -87,6 +89,14 @@ a:hover, a:active, a:focus {
 	color: white;
 	background-color: #5b8704;
 	border-color: #5b8704;
+}
+.navbar .btn-info-outline {
+	color: #ffffff99;;
+	border-color: #ffffff99;;
+}
+.navbar .btn-info-outline:hover {
+	color: white;
+	border-color: white;
 }
 .btn:hover, .btn:active, .btn:focus {
 	color: white;
@@ -131,7 +141,7 @@ a:hover, a:active, a:focus {
 /* Media Queries */
 @media (min-width: 0) and (max-width: 47em) {
 	.navbar {
-		background: #1d2a33;
+		background: #5b8704;
 	}
 	.nav-items .nav-item {
 		float: none;

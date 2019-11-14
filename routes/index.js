@@ -126,6 +126,26 @@ router.post('/register', function(req, res, next) {
     }
 });
 
+//GET /tutorial-advanced-features
+router.get('/tutorial-advanced-features', function(req, res, next) {
+  return res.render('tutorial-advanced-features', { title: 'Pomodoro Tutorial' });
+});
+
+//GET /tutorial-basic-steps
+router.get('/tutorial-basic-steps', function(req, res, next) {
+  return res.render('tutorial-basic-steps', { title: 'Pomodoro Tutorial' });
+});
+
+//GET /tutorial-getting-started
+router.get('/tutorial-getting-started', function(req, res, next) {
+  return res.render('tutorial-getting-started', { title: 'Pomodoro Tutorial' });
+});
+
+//GET /tutorial-tools
+router.get('/tutorial-tools', function(req, res, next) {
+  return res.render('tutorial-tools', { title: 'Pomodoro Tutorial' });
+});
+
 //GET /tutorial
 router.get('/tutorial', function(req, res, next) {
   return res.render('tutorial', { title: 'Pomodoro Tutorial' });

@@ -3,6 +3,10 @@ extends layout
 block content
     .main.container
         .row.col-md-6.col-md-offset-3
+            div(class='timerLogo')
+                img(class='stopLogo', src='/images/TomatLog_Stop_White.png')
+                img(class='focusLogo', src='/images/TomatLog_Focus_White.png')
+                img(class='breakLogo', src='/images/TomatLog_Break_White.png')
             div(class='timer')
                 div(class='timeValues') 
                     span(class='minutes') 00 
@@ -13,11 +17,17 @@ block content
                     button#resumeButton Resume 
                     button#pauseButton Pause 
                     button#resetButton Reset 
+            div(class='pomodoroCounter')
+                span Completed Pomodoros: 
+                span(class='pomodoros') 0
+                button#clearPomodorosButton Reset 
             div(class='volumeControls')
-                button#volUpButton Vol + 
-                button#volDownButton Vol -
-                button#chimesMuteButton Mute Chimes 
-                button#chimesUnmuteButton Unmute Chimes 
-                button#tickingMuteButton Mute Ticking 
-                button#tickingUnmuteButton Unmute Ticking 
-            script(scr='./timer.js')
+                div(class='volRow1')
+                    button#volUpButton Vol + 
+                    button#tickingMuteButton Mute Ticking 
+                    button#tickingUnmuteButton Unmute Ticking 
+                div(class='volRow2')
+                    button#volDownButton Vol -
+                    button#chimesMuteButton Mute Chimes 
+                    button#chimesUnmuteButton Unmute Chimes 
+            script(src='/scripts/timer.js')
