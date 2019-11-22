@@ -8,7 +8,7 @@ head
         integrity='sha384-y3tfxAZXuh4HwSYylfB+J125MxIs6mR5FOHamPBG064zB+AFeWH94NdvaCBm8qnd', 
         crossorigin='anonymous')
     link(href='https://fonts.googleapis.com/icon?family=Material+Icons', rel='stylesheet')
-    link(rel='stylesheet', href='/stylesheets/style.css')
+    link(rel='stylesheet', href='/stylesheets/custom.css')
     link(rel='shortcut icon', type='image/x-icon', href='/images/favicons/favicon.ico')
     if (title == 'Basic Timer' || title == 'My Timer')
         include timer-scripts 
@@ -22,12 +22,13 @@ head
 
         // footer
         p.foot.text-xs-center created by 
-            a(class='plainLink', href='http://www.intellimatix.co', target='_blank') Intellimatix
-            | &copy 2019 &bull not affiliated with 
+            a(class='plainLink', href='http://www.intellimatix.co', target='_blank') Intellimatix 
+            | &copy 2019 &bull; not affiliated with 
             a(class='plainLink', href='https://francescocirillo.com/', target='_blank') Cirillo Consulting GMBH
 
         //TODO: check if scripts/jquery.js will work in place of this one 
         script(src='https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js')
+        script(src='https://npmcdn.com/tether@1.2.4/dist/js/tether.min.js')
         script(src='https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.2/js/bootstrap.min.js', 
             integrity='sha384-vZ2WRJMwsjRMW/8U7i6PWi6AlO1L79snBrmgiDpgIWJ82z8eA5lenwvxbMV1PAh7', 
             crossorigin='anonymous')

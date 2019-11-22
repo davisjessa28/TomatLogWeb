@@ -14,7 +14,7 @@ let timerState = 'stop';
 let chimesMute = false;
 let tickingMute = false;
 let pomodoros = 0;
-let volume = 0;
+let volume = 0.5;
 const mute = 0;
 
 //Set timer state and hide inactive mute buttons
@@ -22,9 +22,21 @@ stopState();
 $('#chimesUnmuteButton').hide();
 $('#tickingUnmuteButton').hide();
 
+//Resets pomodoro counter
+function resetPomodoros() {
+    pomodoros = 0;
+    $('.pomodoros').html(pomodoros);
+}
+
 //Sets pomodoro counter
 function setPomodoros() {
-    $('.pomodoros').html(pomodoros);
+    $('.pomodoros').empty();
+    for (let i = 0; i < pomodoros; i++) {
+        function appendPomodoro() {
+            $('.pomodoros').append('<img class="tomato" src="/images/tomato.png"></img>');
+        }
+        appendPomodoro();
+    }
 }
 
 
@@ -144,8 +156,7 @@ $('#resetButton').click(function () {
 
 //Reset Pomodoro counter button
 $('#clearPomodorosButton').click(function() {
-    pomodoros = 0;
-    setPomodoros();
+    resetPomodoros();
 });
 
 
@@ -156,15 +167,15 @@ $('#clearPomodorosButton').click(function() {
 function updateTimer() {
     if (timer.getTimeValues().minutes < 10) {
         //Pad with leading 0 if less than 10
-        $('.timeValues .minutes').html('0' + timer.getTimeValues().minutes + ' ');
+        $('.timeValues .minutes').html('0' + timer.getTimeValues().minutes);
     } else {
-        $('.timeValues .minutes').html(timer.getTimeValues().minutes + ' ');
+        $('.timeValues .minutes').html(timer.getTimeValues().minutes);
     }
     if (timer.getTimeValues().seconds < 10) {
         //Pad with leading 0 if less than 10
-        $('.timeValues .seconds').html('0' + timer.getTimeValues().seconds + ' ');
+        $('.timeValues .seconds').html('0' + timer.getTimeValues().seconds);
     } else {
-        $('.timeValues .seconds').html(timer.getTimeValues().seconds + ' ');
+        $('.timeValues .seconds').html(timer.getTimeValues().seconds);
     }
 }
 
@@ -182,7 +193,7 @@ timer.addEventListener('reset', function (err) {
 timer.addEventListener('secondsUpdated', function (err) {
     updateTimer();
     if ((timer.getTimeValues().minutes == 0) && (timer.getTimeValues().seconds == 0)) {
-        //Increment pomodoro set counter and trigger break
+        //Increment Pomodoro counter and trigger break
         if (timerState == 'focus') {
             pomodoros++;
             setPomodoros();
@@ -195,15 +206,15 @@ timer.addEventListener('secondsUpdated', function (err) {
 function updateShortBreak() {
     if (shortBreak.getTimeValues().minutes < 10) {
         //Pad with leading 0 if less than 10
-        $('.timeValues .minutes').html('0' + shortBreak.getTimeValues().minutes + ' ');
+        $('.timeValues .minutes').html('0' + shortBreak.getTimeValues().minutes);
     } else {
-        $('.timeValues .minutes').html(shortBreak.getTimeValues().minutes + ' ');
+        $('.timeValues .minutes').html(shortBreak.getTimeValues().minutes);
     }
     if (shortBreak.getTimeValues().seconds < 10) {
         //Pad with leading 0 if less than 10
-        $('.timeValues .seconds').html('0' + shortBreak.getTimeValues().seconds + ' ');
+        $('.timeValues .seconds').html('0' + shortBreak.getTimeValues().seconds);
     } else {
-        $('.timeValues .seconds').html(shortBreak.getTimeValues().seconds + ' ');
+        $('.timeValues .seconds').html(shortBreak.getTimeValues().seconds);
     }
 }
 
@@ -232,15 +243,15 @@ shortBreak.addEventListener('secondsUpdated', function (err) {
 function updateLongBreak() {
     if (longBreak.getTimeValues().minutes < 10) {
         //Pad with leading 0 if less than 10
-        $('.timeValues .minutes').html('0' + longBreak.getTimeValues().minutes + ' ');
+        $('.timeValues .minutes').html('0' + longBreak.getTimeValues().minutes);
     } else {
-        $('.timeValues .minutes').html(longBreak.getTimeValues().minutes + ' ');
+        $('.timeValues .minutes').html(longBreak.getTimeValues().minutes);
     }
     if (longBreak.getTimeValues().seconds < 10) {
         //Pad with leading 0 if less than 10
-        $('.timeValues .seconds').html('0' + longBreak.getTimeValues().seconds + ' ');
+        $('.timeValues .seconds').html('0' + longBreak.getTimeValues().seconds);
     } else {
-        $('.timeValues .seconds').html(longBreak.getTimeValues().seconds + ' ');
+        $('.timeValues .seconds').html(longBreak.getTimeValues().seconds);
     }
 }
 
@@ -258,8 +269,9 @@ longBreak.addEventListener('reset', function (err) {
 longBreak.addEventListener('secondsUpdated', function (err) {
     updateLongBreak();
     if ((longBreak.getTimeValues().minutes == 0) && (longBreak.getTimeValues().seconds == 0)) {
-        //Reset to stop state when break is finished
+        //Reset to stop state when break is finished and clear Pomodoros
         if (timerState == 'break') {
+            resetPomodoros();
             stopState();
         }
     }
@@ -269,6 +281,11 @@ longBreak.addEventListener('secondsUpdated', function (err) {
 //
 //Audio controls
 //
+//Sets volume display
+function updateVolumeDisplay(volume) {
+    $('#volumeDisplay').html(Math.round(volume));
+}
+
 //Volume up
 $('#volUpButton').click(function() {
     volume += 0.1;
@@ -283,6 +300,8 @@ $('#volUpButton').click(function() {
     if (!tickingMute) {
         ticking.volume(volume);
     }
+    let vol = volume * 10;
+    updateVolumeDisplay(vol);
 });
 
 //Volume down
@@ -299,6 +318,8 @@ $('#volDownButton').click(function() {
     if (!tickingMute) {
         ticking.volume(volume);
     }
+    let vol = volume * 10;
+    updateVolumeDisplay(vol);
 });
 
 //Mute chimes
@@ -335,4 +356,20 @@ $('#tickingUnmuteButton').click(function() {
     tickingMute = false;
     $('#tickingMuteButton').show();
     $('#tickingUnmuteButton').hide();
+});
+
+//
+//Current task checkbox
+//
+//Sets input field to strikethrough when checked
+$(document).ready(function() {
+    $('#complete').change(function() {
+        if (this.checked == true) {
+            $('.task').css('text-decoration', 'line-through');
+            window.alert('If you have finished your Pomodoro early, you can do a review/recap or work on other personal items until your break begins.')
+        }
+        if (this.checked != true) {
+            $('.task').css('text-decoration', 'none');
+        }
+    });
 });
