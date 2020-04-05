@@ -17,6 +17,10 @@ let pomodoros = 0;
 let volume = 0.5;
 const mute = 0;
 
+//TODO: remove checkbox from timer current task field (or maybe leave it?). Instead, populate field with text from the to-do list
+//If no current task, the 'list item here' text should be clickable and will create the first item on the list.
+//When a pomodoro completes, log it in 'sessions' and continue until checkbox shows complete
+
 //Set timer state and hide inactive mute buttons
 stopState();
 $('#chimesUnmuteButton').hide();
@@ -40,9 +44,9 @@ function setPomodoros() {
 }
 
 
-//
-//Timer states
-//
+/*
+ *Timer states
+ */
 //Sets view and timer for break
 function breakState() {
     $(document.body).css('background-color', '#ffd633');
@@ -123,9 +127,9 @@ function stopState() {
 }
 
 
-//
-//Timer controls
-//
+/*
+ *Timer controls
+ */
 //Start button
 $('#startButton').click(function () {
     if (timerState == 'stop') {
@@ -160,9 +164,9 @@ $('#clearPomodorosButton').click(function() {
 });
 
 
-//
-//Timer functions
-//
+/*
+ *Timer functions
+ */
 //Update timer
 function updateTimer() {
     if (timer.getTimeValues().minutes < 10) {
@@ -278,9 +282,9 @@ longBreak.addEventListener('secondsUpdated', function (err) {
 });
 
 
-//
-//Audio controls
-//
+/*
+ *Audio controls
+ */
 //Sets volume display
 function updateVolumeDisplay(volume) {
     $('#volumeDisplay').html(Math.round(volume));
@@ -289,8 +293,8 @@ function updateVolumeDisplay(volume) {
 //Volume up
 $('#volUpButton').click(function() {
     volume += 0.1;
-    if (volume > 1) {
-        volume = 1;
+    if (volume > 1.1) {
+        volume = 1.1;
     }
     if (!chimesMute) {
         gong1.volume(volume);
@@ -358,10 +362,11 @@ $('#tickingUnmuteButton').click(function() {
     $('#tickingUnmuteButton').hide();
 });
 
-//
-//Current task checkbox
-//
+/*
+ *Current task checkbox
+ */
 //Sets input field to strikethrough when checked
+//TODO: modify css classes to only strikethrough this task and/or task specified on to-do list
 $(document).ready(function() {
     $('#complete').change(function() {
         if (this.checked == true) {

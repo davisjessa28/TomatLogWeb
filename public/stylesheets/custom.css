@@ -4,6 +4,9 @@
 font: Berlin Sans FB
 */
 
+/* TODO: breakup some of these styles into page-relevant sheets */
+/* TODO: set opacity of green and yellow TomatLog logos to 0 to hide them on refresh in Firefox
+	(also put the red one in the middle) */
 
 body {
 	background-color: #cc2900;
@@ -42,6 +45,7 @@ hr {
 	font-size: 1rem;
 	font-weight: bold;
 	padding: .5rem 0;
+	box-shadow: 0 50vh 0 50vh #cc2900;
 }
 .noSelect {
     -webkit-touch-callout: none;
@@ -99,6 +103,9 @@ hr {
 .navbar .btn-info-outline:hover {
 	color: white;
 	border-color: white;
+}
+.btn-toDoList {
+	color: black;
 }
 .btn:hover, .btn:active, .btn:focus, .btn:visited {
 	color: white;
@@ -196,11 +203,6 @@ hr {
 .volumeControls {
 	padding-bottom: 20px;
 }
-.timer hr {
-	background-color: #383838;
-	border-color: #383838;
-	color: #383838;
-}
 .pomodoros, #volumeDisplay {
 	border-radius: 3px;
 	background-color: black;
@@ -215,8 +217,41 @@ hr {
 	justify-content: space-around;
 }
 
+/* To Do List Styles */
+.toDo {
+	background-color: white;
+	font-family: 'Annie Use Your Telescope';
+	color: black;
+	font-size: 1.25em;
+	padding-top: 20px;
+}
+.todo hr {
+	background-color: black;
+	border-color: black;
+	color: black;
+	margin-bottom: 30px;
+}
 
-/* Media Queries */
+/* Modal styles */
+.modal-dialog {
+	font-family: 'Annie Use Your Telescope';
+	color: black;
+	font-size: 1.25em;
+}
+.modal-header {
+	font-size: 1.75em;
+}
+.modal-input-field {
+	display: flex;
+	justify-content: space-around;
+	width: 400px;
+	border-radius: 3px;
+}
+.btn-modal {
+	border-color: #d3d3d3;
+}
+
+/* Media */
 @media (min-width: 0) and (max-width: 47em) {
 	.navbar {
 		background: #5b8704;
@@ -239,7 +274,6 @@ hr {
 		padding-top: 6rem;
 	}
 }
-
 @media (min-width: 48em) {
 	.navbar {
 		min-height: 70px;

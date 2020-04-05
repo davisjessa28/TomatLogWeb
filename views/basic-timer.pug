@@ -2,9 +2,9 @@ extends layout
 
 block content
     .main.container
-        .row
-            //Logo top center
-            div.timerLogo.col-lg-12.text-xs-center
+        div.row
+            //Logo at top center
+            div.timerLogo.col-lg-11.text-xs-center
                 //TODO: Chrome shows all 3 logos before the js loads 
                 img(class='stopLogo', src='/images/logos/TomatLog_Stop_White.png')
                 img(class='focusLogo', src='/images/logos/TomatLog_Focus_White.png')
@@ -24,6 +24,7 @@ block content
                         button.btn.btn-info-outline#resetButton Reset 
                 div.currentTaskLabel Current task: 
                     input.task(type='text', name='task', placeholder='Type your current task here')
+                    //TODO: need to set checkbox to unchecked at refresh 
                     input#complete(type='checkbox') 
                 div.pomodoroCounter
                     div.completedPomodorosLabel.text-xs-center Completed Pomodoros 
@@ -32,7 +33,6 @@ block content
                         button.btn.btn-info-outline#clearPomodorosButton Reset 
                 br
                 div.volumeControls
-                    //hr
                     div.volumeLabel.text-xs-center Volume
                     br
                     div.volRow1
@@ -41,7 +41,6 @@ block content
                         span#volumeDisplay 5        
                         button.btn.btn-info-outline#volUpButton
                             img(class='volumeButton', src='/images/volume/volUp.png')
-                    //hr
                     br
                     div.muteLabels
                         span Ticking  
@@ -58,12 +57,92 @@ block content
                             img(class='volumeButton', src='/images/volume/muteOn.png')
                         
             //Spacer between elements
-            div.spacer.col-lg-4
+            div.spacer.col-md-2.col-lg-3
+                //Adds a gap between columns on smaller screens (cheating, yes)
+                p
+                p
+                p
             
             //To-Do notes on right side
-            div.notepa.col-md-6.col-lg-4
-                p Notepad goes here
+            div.toDo.col-md-6.col-lg-5
+                div#toDoTitle
+                    h2.text-xs-center To Do List 
+                    hr
+                div#taskTitle
+                    h4.text-xs-center Tasks
+                div.row#toDoLabels 
+                    div.col-xs-7
+                        p.text-xs-left Task
+                    div.col-xs-3
+                        p.text-xs-center Sessions
+                    div.col
+                        p.text-xs-center Done
+                //- div.row#toDoItem
+                //-     div.col-xs-8
+                //-         p#item &bull; first
+                //-     div.col-xs-3
+                //-         p.pomodorosComplete 0
+                //-     div.col-xs
+                //-         input#complete(type='checkbox') 
+                div#endToDoList
+                    p.text-xs-center
+                        btn.btn.btn-toDoList.text-xs-center#addItemBtn(data-toggle='modal' href='#addItemModal') + Click to add an item 
+                    hr
+                div#distractionsTitle
+                    h4.text-xs-center Distractions
+                    //- div.row#distractions
+                    //-     div.col-xs-11
+                    //-         p#item &bull; null 
+                    //-     div.col-xs
+                    //-         input#complete(type='checkbox') 
+                div#endDistractionList
+                    p.text-xs-center
+                        btn.btn.btn-toDoList.text-xs-center#distractionItemBtn(data-toggle='modal', href='#addDistractionModal') + Click to add an item 
+                        
+                        //TODO: Make to do list corners rounded to match modal window
+                        //TODO: Read current task from most recent not completed item on the list 
+                        //TODO: Cookies to save to do list items and distractions as JSON, add a clear list button, create cookies acceptance banner (with pic of cookies)
+                        //TODO: add 404 with nyancat
+                        //TODO: check field values to ensure they are different from the default values when submit is selected
+                        //TODO: create click options to edit, re-order and delete the todo and distractions list 
+                        //TODO: run bootstrap locally            
+                    
+                    
+        //Modal window for add to do list item
+        #addItemModal(class='modal fade')
+            div.modal-dialog
+                div.modal-content
+                    div.modal-header
+                        btn.close(data-dismiss='modal') &times;
+                        h4.modal-title Create new to do list item
+                    div.modal-body
+                        p
+                            label New task: 
+                            input.modal-input-field(type='text', name='newItem', value='Enter a brief description') 
+                        p
+                            label Sessions: 
+                            input.modal-input-field(type='text', name='sessions', value='Estimated Pomodoros to complete')
+                    div.modal-footer
+                        btn.btn.btn-modal(data-dismiss='modal', onClick='clearModalFields()') Cancel
+                        btn.btn.btn-modal(data-dismiss='modal', onclick='saveNewToDoItem()') Submit 
+                        
+        //Modal window for add to do list item
+        #addDistractionModal(class='modal fade')
+            div.modal-dialog
+                div.modal-content
+                    div.modal-header
+                        btn.btn.close(data-dismiss='modal') &times;
+                        h4.modal-title Create new to do list item
+                    div.modal-body
+                        p
+                            label New distraction: 
+                            input.modal-input-field(type='text', name='newDistraction', value='Enter a brief descripion') 
+                    div.modal-footer
+                        btn.btn.btn-modal(data-dismiss='modal', onClick='clearModalFields()') Cancel
+                        btn.btn.btn-modal(data-dismiss='modal', onclick='saveNewDistraction()') Submit                
+        
+        //Run external scripts  
+        script(src='/scripts/timer.js')
+        script(src='/scripts/todo.js')
             
-            //Run timer.js script    
-            script(src='/scripts/timer.js')
                 
