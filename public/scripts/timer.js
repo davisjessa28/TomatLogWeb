@@ -366,7 +366,7 @@ $('#tickingUnmuteButton').click(function() {
  *Current task checkbox
  */
 //Sets input field to strikethrough when checked
-//TODO: modify css classes to only strikethrough this task and/or task specified on to-do list
+//TODO: modify css classes to only strikethrough this task and/or task specified on to-do list when completed
 $(document).ready(function() {
     $('#complete').change(function() {
         if (this.checked == true) {
